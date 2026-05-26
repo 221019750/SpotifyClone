@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div style="
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+">
+
+    <div style="
+        background:#181818;
+        padding:40px;
+        border-radius:20px;
+        width:100%;
+        max-width:450px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    ">
+
+        <div style="text-align:center; margin-bottom:30px;">
+
+            <h1 style="
+                color:#1DB954;
+                font-size:45px;
+                margin-bottom:10px;
+            ">
+                SpotifyClone
+            </h1>
+
+            <p style="color:#aaa;">
+                Login to continue streaming music
+            </p>
+
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div style="
+                    background:#ff4d4d;
+                    padding:10px;
+                    border-radius:10px;
+                    margin-bottom:20px;
+                    text-align:center;
+                ">
+                @ViewBag.Message
+            </div>
+        }
+
+        <form method="post">
+
+            <div style="margin-bottom:20px;">
+
+                <label>Email</label>
+
+                <input type="email"
+                       name="email"
+                       required
+                       style="
+                            width:100%;
+                            padding:15px;
+                            margin-top:5px;
+                            border:none;
+                            border-radius:10px;
+                            background:#333;
+                            color:white;
+                       " />
+
+            </div>
+
+            <div style="margin-bottom:25px;">
+
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       required
+                       style="
+                            width:100%;
+                            padding:15px;
+                            margin-top:5px;
+                            border:none;
+                            border-radius:10px;
+                            background:#333;
+                            color:white;
+                       " />
+
+            </div>
+
+            <button type="submit"
+                    style="
+                        width:100%;
+                        background:#1DB954;
+                        color:white;
+                        border:none;
+                        padding:15px;
+                        border-radius:30px;
+                        font-size:18px;
+                        font-weight:bold;
+                        cursor:pointer;
+                    ">
+                Login
+            </button>
+
+        </form>
+
+        <div style="
+            text-align:center;
+            margin-top:25px;
+        ">
+
+            <span style="color:#aaa;">
+                Don't have an account?
+            </span>
+
+            <a href="/Account/Register"
+               style="
+                    color:#1DB954;
+                    text-decoration:none;
+                    font-weight:bold;
+               ">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

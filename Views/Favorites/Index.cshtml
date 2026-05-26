@@ -1,0 +1,124 @@
+﻿@model List<SpotifyClone.Models.Song>
+
+<h1 style="
+    margin-bottom:30px;
+    font-size:45px;
+">
+    ❤️ Favorite Songs
+</h1>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div style="
+            background:#181818;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+        ">
+
+        <h3>No favorite songs yet</h3>
+
+        <p style="color:#aaa;">
+            Start liking songs to build your favorites collection.
+        </p>
+
+    </div>
+}
+else
+{
+    <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+            gap:20px;
+        ">
+
+        @foreach (var song in Model)
+        {
+            <div style="
+                        background:#181818;
+                        padding:20px;
+                        border-radius:20px;
+                        box-shadow:0 5px 15px rgba(0,0,0,0.4);
+                    ">
+
+                @if (!string.IsNullOrEmpty(song.CoverImage))
+                {
+                    <img src="/covers/@song.CoverImage"
+                         style="
+                                        width:100%;
+                                        height:250px;
+                                        object-fit:cover;
+                                        border-radius:15px;
+                                        margin-bottom:15px;
+                                     " />
+                }
+
+                <h3>@song.Title</h3>
+
+                <p style="
+                            color:#aaa;
+                            margin-bottom:20px;
+                        ">
+                    @song.Artist
+                </p>
+
+                <div style="
+                            display:flex;
+                            gap:10px;
+                            flex-wrap:wrap;
+                        ">
+
+                    <!-- PLAY -->
+                    <button onclick="playSong(
+                                '@song.Title',
+                                '@song.FileName',
+                                @Model.IndexOf(song)
+                            )"
+                            style="
+                                        background:#1DB954;
+                                        color:white;
+                                        border:none;
+                                        padding:10px 15px;
+                                        border-radius:20px;
+                                        cursor:pointer;
+                                    ">
+                        ▶ Play
+                    </button>
+
+                    <!-- REMOVE -->
+                    <a href="/Favorites/Remove/@song.Id"
+                       style="
+                                    background:red;
+                                    color:white;
+                                    padding:10px 15px;
+                                    border-radius:20px;
+                                    text-decoration:none;
+                               ">
+                        Remove
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}
+
+<script>
+
+    window.songList = [
+
+        @foreach (var song in Model)
+        {
+                <text>
+                {
+                    title: "@song.Title",
+                    fileName: "@song.FileName"
+                },
+                </text>
+        }
+
+    ];
+
+</script>

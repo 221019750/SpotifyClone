@@ -8,8 +8,8 @@
 
         public string Artist { get; set; }
 
-        public string AudioFilePath { get; set; }
+        public string FileName { get; set; }
 
-        public string CoverImagePath { get; set; }
+        public string CoverImage { get; set; }
     }
 }

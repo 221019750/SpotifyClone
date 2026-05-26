@@ -1,0 +1,134 @@
+﻿@model List<SpotifyClone.Models.Song>
+
+<h1 style="font-size:45px;">
+    🎤 @ViewBag.ArtistName
+</h1>
+
+<p style="color:#aaa;">
+    All songs by this artist
+</p>
+
+<a href="/Artists" style="color:#1DB954;">
+    ← Back to Artists
+</a>
+
+<hr style="border-color:#333;" />
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No songs found for this artist.</p>
+}
+else
+{
+    <div style="margin-bottom:20px;">
+
+        <!-- ▶ PLAY ALL BUTTON -->
+        <button onclick="playAll()"
+                style="
+                        background:#1DB954;
+                        color:white;
+                        border:none;
+                        padding:12px 20px;
+                        border-radius:30px;
+                        font-weight:bold;
+                        cursor:pointer;
+                    ">
+            ▶ Play All
+        </button>
+
+    </div>
+
+    <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+            gap:20px;
+        ">
+
+        @foreach (var song in Model)
+        {
+            <div style="
+                        background:#181818;
+                        padding:20px;
+                        border-radius:20px;
+                    ">
+
+                @if (!string.IsNullOrEmpty(song.CoverImage))
+                {
+                    <img src="/covers/@song.CoverImage"
+                         style="
+                                        width:100%;
+                                        height:200px;
+                                        object-fit:cover;
+                                        border-radius:10px;
+                                        margin-bottom:10px;
+                                     " />
+                }
+                else
+                {
+                    <img src="https://via.placeholder.com/300x200?text=No+Cover"
+                         style="
+                                        width:100%;
+                                        border-radius:10px;
+                                        margin-bottom:10px;
+                                     " />
+                }
+
+                <h3>@song.Title</h3>
+
+                <p style="color:#aaa;">
+                    @song.Artist
+                </p>
+
+                <button onclick="playSong(
+                            '@song.Title',
+                            '@song.FileName',
+                            @Model.IndexOf(song)
+                        )"
+                        style="
+                                    background:#333;
+                                    color:white;
+                                    border:none;
+                                    padding:10px 15px;
+                                    border-radius:20px;
+                                    cursor:pointer;
+                                ">
+                    ▶ Play
+                </button>
+
+            </div>
+        }
+
+    </div>
+}
+
+<script>
+
+    // SONG LIST FOR PLAYER
+    window.songList = [
+
+        @foreach (var song in Model)
+        {
+                <text>
+                {
+                    title: "@song.Title",
+                    fileName: "@song.FileName"
+                },
+                </text>
+        }
+
+    ];
+
+    // PLAY ALL FUNCTION
+    function playAll()
+    {
+        if (window.songList.length > 0)
+        {
+            playSong(
+                window.songList[0].title,
+                window.songList[0].fileName,
+                0
+            );
+        }
+    }
+
+</script>

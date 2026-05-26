@@ -1,0 +1,64 @@
+﻿@model List<string>
+
+<h1 style="font-size:45px;">
+    🎤 Artists
+</h1>
+
+<p style="color:#aaa;">
+    Browse all artists in your library
+</p>
+
+<hr style="border-color:#333;" />
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No artists found.</p>
+}
+else
+{
+    <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+            gap:20px;
+        ">
+
+        @foreach (var artist in Model)
+        {
+            <div style="
+                        background:#181818;
+                        padding:25px;
+                        border-radius:20px;
+                        text-align:center;
+                        transition:0.3s;
+                    ">
+
+                <!-- ARTIST IMAGE (DEFAULT AVATAR) -->
+                <img src="https://ui-avatars.com/api/?name=@artist&background=1db954&color=fff&size=200"
+                     style="
+                                width:120px;
+                                height:120px;
+                                border-radius:50%;
+                                margin-bottom:15px;
+                             " />
+
+                <h3>@artist</h3>
+
+                <a href="/Artists/Details?name=@artist"
+                   style="
+                                display:inline-block;
+                                margin-top:15px;
+                                background:#1DB954;
+                                color:white;
+                                padding:10px 20px;
+                                border-radius:20px;
+                                text-decoration:none;
+                                font-weight:bold;
+                           ">
+                    View Songs
+                </a>
+
+            </div>
+        }
+
+    </div>
+}

@@ -1,0 +1,135 @@
+﻿@model List<SpotifyClone.Models.Playlist>
+
+<h1 style="
+    margin-bottom:30px;
+    font-size:45px;
+">
+    📁 Your Playlists
+</h1>
+
+<div style="
+    margin-bottom:30px;
+">
+
+    <a href="/Playlists/Create"
+       style="
+            background:#1DB954;
+            color:white;
+            padding:15px 25px;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:bold;
+       ">
+        + Create Playlist
+    </a>
+
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div style="
+            background:#181818;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+        ">
+
+        <h3>No playlists yet 🎵</h3>
+
+        <p style="color:#aaa;">
+            Create your first playlist and start organizing your music.
+        </p>
+
+    </div>
+}
+else
+{
+    <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+            gap:25px;
+        ">
+
+        @foreach (var playlist in Model)
+        {
+            <div style="
+                        background:#181818;
+                        border-radius:20px;
+                        overflow:hidden;
+                        transition:0.3s;
+                        box-shadow:0 5px 15px rgba(0,0,0,0.4);
+                    ">
+
+                <!-- PLAYLIST IMAGE -->
+                <div style="
+                            height:220px;
+                            background:
+                            linear-gradient(
+                                135deg,
+                                #1DB954,
+                                #121212
+                            );
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:80px;
+                        ">
+                    🎶
+                </div>
+
+                <!-- CONTENT -->
+                <div style="padding:20px;">
+
+                    <h3 style="
+                                margin-bottom:10px;
+                            ">
+                        @playlist.Name
+                    </h3>
+
+                    <p style="
+                                color:#aaa;
+                                margin-bottom:25px;
+                            ">
+                        Your personal music collection
+                    </p>
+
+                    <div style="
+                                display:flex;
+                                gap:10px;
+                                flex-wrap:wrap;
+                            ">
+
+                        <!-- OPEN -->
+                        <a href="/Playlists/Details/@playlist.Id"
+                           style="
+                                        background:#1DB954;
+                                        color:white;
+                                        padding:10px 15px;
+                                        border-radius:20px;
+                                        text-decoration:none;
+                                        font-weight:bold;
+                                   ">
+                            Open Playlist
+                        </a>
+
+                        <!-- ADD SONG -->
+                        <a href="/Playlists/AddSong/@playlist.Id"
+                           style="
+                                        background:#333;
+                                        color:white;
+                                        padding:10px 15px;
+                                        border-radius:20px;
+                                        text-decoration:none;
+                                   ">
+                            + Add Songs
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}

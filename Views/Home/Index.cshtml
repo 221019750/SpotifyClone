@@ -1,8 +1,260 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div style="
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+">
+
+    <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:50px;
+        align-items:center;
+        width:100%;
+        max-width:1200px;
+    ">
+
+        <!-- LEFT SIDE -->
+        <div>
+
+            <h1 style="
+                font-size:70px;
+                font-weight:bold;
+                line-height:1.1;
+                margin-bottom:20px;
+            ">
+                Music for
+                <span style="color:#1DB954;">
+                    everyone.
+                </span>
+            </h1>
+
+            <p style="
+                color:#b3b3b3;
+                font-size:20px;
+                margin-bottom:30px;
+            ">
+                Stream your favourite songs,
+                create playlists, upload music,
+                and enjoy your own Spotify-style
+                experience.
+            </p>
+
+            <div style="
+                display:flex;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
+
+                <a href="/Account/Register"
+                   style="
+                        background:#1DB954;
+                        color:white;
+                        padding:15px 30px;
+                        border-radius:30px;
+                        text-decoration:none;
+                        font-weight:bold;
+                        font-size:18px;
+                   ">
+                    Get Started
+                </a>
+
+                <a href="/Account/Login"
+                   style="
+                        border:2px solid white;
+                        color:white;
+                        padding:15px 30px;
+                        border-radius:30px;
+                        text-decoration:none;
+                        font-weight:bold;
+                        font-size:18px;
+                   ">
+                    Login
+                </a>
+
+            </div>
+
+            <div style="
+                margin-top:40px;
+                display:flex;
+                gap:40px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+                    <h2 style="color:#1DB954; margin:0;">
+                        1000+
+                    </h2>
+                    <p style="color:#999; margin:0;">
+                        Songs Streamed
+                    </p>
+                </div>
+
+                <div>
+                    <h2 style="color:#1DB954; margin:0;">
+                        Unlimited
+                    </h2>
+                    <p style="color:#999; margin:0;">
+                        Playlists
+                    </p>
+                </div>
+
+                <div>
+                    <h2 style="color:#1DB954; margin:0;">
+                        HD
+                    </h2>
+                    <p style="color:#999; margin:0;">
+                        Audio Experience
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        ">
+
+            <div style="
+                background:#181818;
+                padding:30px;
+                border-radius:30px;
+                width:100%;
+                max-width:400px;
+                box-shadow:0 10px 30px rgba(0,0,0,0.5);
+            ">
+
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop"
+                     style="
+                        width:100%;
+                        height:300px;
+                        object-fit:cover;
+                        border-radius:20px;
+                        margin-bottom:20px;
+                     " />
+
+                <h2 style="margin-bottom:10px;">
+                    Now Streaming
+                </h2>
+
+                <p style="color:#aaa; margin-bottom:20px;">
+                    Your music. Your vibe. Anywhere.
+                </p>
+
+                <div style="
+                    background:#121212;
+                    border-radius:20px;
+                    padding:15px;
+                ">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        margin-bottom:10px;
+                    ">
+                        <span>Discover Weekly</span>
+                        <span style="color:#1DB954;">
+                            ▶ Playing
+                        </span>
+                    </div>
+
+                    <div style="
+                        width:100%;
+                        height:6px;
+                        background:#333;
+                        border-radius:10px;
+                        overflow:hidden;
+                    ">
+                        <div style="
+                            width:65%;
+                            height:100%;
+                            background:#1DB954;
+                        "></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+<div style="
+    padding:60px 40px;
+">
+
+    <h2 style="
+        text-align:center;
+        margin-bottom:50px;
+        font-size:40px;
+    ">
+        Why Use SpotifyClone?
+    </h2>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:30px;
+    ">
+
+        <div style="
+            background:#181818;
+            padding:30px;
+            border-radius:20px;
+        ">
+            <h3>🎵 Upload Music</h3>
+            <p style="color:#aaa;">
+                Upload MP3 songs and stream them directly from your browser.
+            </p>
+        </div>
+
+        <div style="
+            background:#181818;
+            padding:30px;
+            border-radius:20px;
+        ">
+            <h3>📁 Create Playlists</h3>
+            <p style="color:#aaa;">
+                Organize your favourite songs into custom playlists.
+            </p>
+        </div>
+
+        <div style="
+            background:#181818;
+            padding:30px;
+            border-radius:20px;
+        ">
+            <h3>❤️ Favorite Songs</h3>
+            <p style="color:#aaa;">
+                Like songs and build your personal music collection.
+            </p>
+        </div>
+
+        <div style="
+            background:#181818;
+            padding:30px;
+            border-radius:20px;
+        ">
+            <h3>🎧 Smart Player</h3>
+            <p style="color:#aaa;">
+                Enjoy next, previous, shuffle, and repeat controls.
+            </p>
+        </div>
+
+    </div>
+
 </div>
