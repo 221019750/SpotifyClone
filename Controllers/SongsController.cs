@@ -13,147 +13,54 @@ namespace SpotifyClone.Controllers
             _context = context;
         }
 
-        // CHECK LOGIN
-        private bool IsLoggedIn()
+        // INDEX (LIST SONGS)
+        public IActionResult Index()
         {
-            return HttpContext.Session.GetString(
-                "UserEmail"
-            ) != null;
-        }
-
-        // SONGS PAGE + SEARCH
-        public IActionResult Index(string search)
-        {
-            if (!IsLoggedIn())
-            {
-                return RedirectToAction(
-                    "Login",
-                    "Account"
-                );
-            }
-
             var songs = _context.Songs.ToList();
-
-            // SEARCH FILTER
-            if (!string.IsNullOrEmpty(search))
-            {
-                search = search.ToLower();
-
-                songs = songs.Where(s =>
-                    s.Title.ToLower().Contains(search) ||
-                    s.Artist.ToLower().Contains(search)
-                ).ToList();
-            }
-
-            ViewBag.Search = search;
-
             return View(songs);
         }
 
         // UPLOAD PAGE
         public IActionResult Upload()
         {
-            if (!IsLoggedIn())
-            {
-                return RedirectToAction(
-                    "Login",
-                    "Account"
-                );
-            }
-
             return View();
         }
 
-        // UPLOAD SONG
+        // HANDLE UPLOAD
         [HttpPost]
-        public IActionResult Upload(
-            string title,
-            string artist,
-            IFormFile file,
-            IFormFile cover
-        )
+        public IActionResult Upload(string title, string artist, IFormFile file)
         {
-            if (!IsLoggedIn())
+            if (file != null && file.Length > 0)
             {
-                return RedirectToAction(
-                    "Login",
-                    "Account"
-                );
-            }
+                var fileName = Path.GetFileName(file.FileName);
 
-            if (file == null || file.Length == 0)
-            {
-                return View();
-            }
-
-            // SONG FILE
-            var fileName =
-                Path.GetFileName(file.FileName);
-
-            var songsFolder =
-                Path.Combine(
+                var folderPath = Path.Combine(
                     Directory.GetCurrentDirectory(),
                     "wwwroot/songs"
                 );
 
-            if (!Directory.Exists(songsFolder))
-            {
-                Directory.CreateDirectory(songsFolder);
-            }
-
-            var songPath =
-                Path.Combine(songsFolder, fileName);
-
-            using (var stream =
-                new FileStream(songPath, FileMode.Create))
-            {
-                file.CopyTo(stream);
-            }
-
-            // COVER IMAGE
-            string coverFileName = "";
-
-            if (cover != null)
-            {
-                coverFileName =
-                    Path.GetFileName(cover.FileName);
-
-                var coversFolder =
-                    Path.Combine(
-                        Directory.GetCurrentDirectory(),
-                        "wwwroot/covers"
-                    );
-
-                if (!Directory.Exists(coversFolder))
+                if (!Directory.Exists(folderPath))
                 {
-                    Directory.CreateDirectory(coversFolder);
+                    Directory.CreateDirectory(folderPath);
                 }
 
-                var coverPath =
-                    Path.Combine(
-                        coversFolder,
-                        coverFileName
-                    );
+                var path = Path.Combine(folderPath, fileName);
 
-                using (var stream =
-                    new FileStream(coverPath, FileMode.Create))
+                using (var stream = new FileStream(path, FileMode.Create))
                 {
-                    cover.CopyTo(stream);
+                    file.CopyTo(stream);
                 }
+
+                var song = new Song
+                {
+                    Title = title,
+                    Artist = artist,
+                    FileName = fileName
+                };
+
+                _context.Songs.Add(song);
+                _context.SaveChanges();
             }
-
-            // SAVE SONG
-            var song = new Song
-            {
-                Title = title,
-                Artist = artist,
-                FileName = fileName,
-                CoverImage = coverFileName
-            };
-
-            _context.Songs.Add(song);
-
-            _context.SaveChanges();
 
             return RedirectToAction("Index");
         }

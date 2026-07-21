@@ -1,104 +1,48 @@
 ﻿@model List<SpotifyClone.Models.Song>
 
-<h1 style="font-size:45px;">
-    🎵 Songs
-</h1>
+<h2 style="color:#1DB954;">🎵 Songs</h2>
 
-<p style="color:#aaa;">
-    Search and play your music
-</p>
-
-<!-- SEARCH BAR -->
-<form method="get" style="margin-bottom:20px;">
-    <input type="text"
-           name="search"
-           value="@ViewBag.Search"
-           placeholder="Search songs or artists..."
-           style="
-                width:100%;
-                padding:15px;
-                border-radius:30px;
-                border:none;
-                background:#333;
-                color:white;
-                font-size:16px;
-           " />
-</form>
+<a href="/Songs/Upload"
+   style="
+        display:inline-block;
+        margin-bottom:15px;
+        padding:8px 12px;
+        background:#1DB954;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+   ">
+    + Upload Song
+</a>
 
 @if (Model == null || Model.Count == 0)
 {
-    <p>No songs found.</p>
+    <p style="color:#aaa;">No songs uploaded yet.</p>
 }
 else
 {
-    <div style="
-            display:grid;
-            grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-            gap:20px;
-        ">
+    foreach (var song in Model)
+    {
+        <div style="
+                    background:#181818;
+                    padding:15px;
+                    margin-bottom:12px;
+                    border-radius:12px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    box-shadow:0 2px 8px rgba(0,0,0,0.4);
+                ">
 
-        @foreach (var song in Model)
-        {
-            <div style="
-                        background:#181818;
-                        padding:20px;
-                        border-radius:20px;
-                    ">
-
-                @if (!string.IsNullOrEmpty(song.CoverImage))
-                {
-                    <img src="/covers/@song.CoverImage"
-                         style="
-                                        width:100%;
-                                        height:200px;
-                                        object-fit:cover;
-                                        border-radius:10px;
-                                        margin-bottom:10px;
-                                     " />
-                }
-
-                <h3>@song.Title</h3>
-
-                <p style="color:#aaa;">
-                    @song.Artist
-                </p>
-
-                <button onclick="playSong(
-                            '@song.Title',
-                            '@song.FileName',
-                            @Model.IndexOf(song)
-                        )"
-                        style="
-                                    background:#1DB954;
-                                    color:white;
-                                    border:none;
-                                    padding:10px 15px;
-                                    border-radius:20px;
-                                    cursor:pointer;
-                                ">
-                    ▶ Play
-                </button>
-
+            <div>
+                <h3 style="margin:0;color:white;">@song.Title</h3>
+                <p style="margin:5px 0;color:#aaa;">@song.Artist</p>
             </div>
-        }
 
-    </div>
+            <audio controls style="width:250px;">
+                <source src="~/songs/@song.FileName" type="audio/mpeg" />
+            </audio>
+
+        </div>
+    }
 }
-
-<script>
-
-    window.songList = [
-
-        @foreach (var song in Model)
-        {
-                <text>
-                {
-                    title: "@song.Title",
-                    fileName: "@song.FileName"
-                },
-                </text>
-        }
-
-    ];
-
-</script>
